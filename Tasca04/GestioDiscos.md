@@ -147,5 +147,26 @@ He creat els diferents espais d'emmagatzematge amb LVM. He configurat el mirall 
 
 He mirat l'estat dels discos i del grup d'emmagatzematge vg_storage. També he consultat l'espai total, l'espai lliure i els volums lògics creats per veure com estan organitzats els discos.
 
+# Espais d'emmagatzematge a Windows 11
+## S'ha d'utilitzar Windows 11 per demostrar les configuracions possibles mitjançant els Espais d'Emmagatzematge (Storage Spaces).
+
+## Requisits de la Implementació i Demostració:
+## Configuració inicial: Creació d'un Storage Pool: Crear un pool d'emmagatzematge inicialment amb tres discos de 10 GB (simulats).
+## Estudi de Configuracions: Demostrar i documentar la creació d'un Espai d'Emmagatzematge utilitzant:##  Resiliència de Mirall (Mirroring): Usar dos dels discos. Comprovar que ofereix alta disponibilitat.
+## Resiliència de Paritat (Parity): Explicant la seva eficiència d'espai en comparació amb el mirall. Cal usar els tres discos.
+## Resiliència de mirall triple. Afegir tant discos de 10 GB com siguin necessaris.
+## Demostració de la Gestió: Mostrar com es visualitza l'estat dels discos i del pool des de la consola de gestió de Windows, simulant la facilitat de manteniment.
+
+![alt text](image-76.png)
+
+![alt text](image-77.png)
+
+![alt text](image-79.png)
+
+![alt text](image-80.png)
+
+![alt text](image-78.png)
+
+He creat un grup d'emmagatzematge a Windows 11 amb tres discos virtuals de 10 GB. Després he creat un espai amb reflejo doble, que guarda dues còpies de les dades, un altre amb paritat, que aprofita millor l'espai, i finalment un amb reflejo triple, afegint dos discos més per poder fer aquesta configuració. Per acabar, he comprovat des de la consola d'Espais d'Emmagatzematge els discos, el grup i els espais creats.
 
 
