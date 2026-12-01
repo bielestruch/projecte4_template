@@ -65,7 +65,7 @@ El total és inferior a **4 hores**, amb un marge de seguretat.
 - Si el núvol també estigués compromès (per exemple, per ransomware), es fa servir el **disc extern desconnectat**, que conserva la darrera còpia completa mensual.
 
 
-## Prova i manteniment
+### Prova i manteniment
 
 - **Prova de restauració mensual** en un entorn de prova, per comprovar que les còpies serveixen i que l'RTO es compleix.
 - **Documentar** el procediment pas a pas dins del DRP, perquè el pugui executar qualsevol membre de l'equip.
