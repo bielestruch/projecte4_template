@@ -1,0 +1,1 @@
+Aqui van els fitxers reals copiats del servidor (carpeta ~/tasca09-config que crea servidor.sh).

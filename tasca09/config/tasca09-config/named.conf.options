@@ -1,0 +1,23 @@
+// /etc/bind/named.conf.options - ns1.digicore-09.test
+acl "xarxa_local" {
+    127.0.0.0/8;
+    192.168.1.0/24;          // xarxa en pont
+    192.168.56.0/24;     // xarxa host-only
+};
+
+options {
+    directory "/var/cache/bind";
+    listen-on { any; };
+    listen-on-v6 { none; };
+
+    // Memòria cau i reenviadors per a noms externs (CA 2.5)
+    recursion yes;
+    allow-recursion { xarxa_local; };
+    allow-query { xarxa_local; };
+    forwarders { 8.8.8.8; 1.1.1.1; };
+    forward only;
+
+    // Cap transferència per defecte; s'autoritza zona a zona
+    allow-transfer { none; };
+    dnssec-validation no;
+};

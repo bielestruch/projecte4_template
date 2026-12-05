@@ -1,0 +1,17 @@
+// /etc/bind/named.conf.local - zones de ns1.digicore-09.test (192.168.1.32)
+
+// Zona directa primària
+zone "digicore-09.test" {
+    type master;
+    file "/etc/bind/zones/db.digicore-09.test";
+    // Fase 7 (amb el company/a): allow-transfer { IP_COMPANY; }; also-notify { IP_COMPANY; };
+};
+
+// Zona inversa primària
+zone "1.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/zones/db.192.168.1";
+};
+
+// Fase 7: zona secundària del company/a
+// zone "digicore-YY.test" { type slave; masters { IP_COMPANY; }; file "/var/cache/bind/db.digicore-YY.test"; };

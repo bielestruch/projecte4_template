@@ -1,0 +1,23 @@
+; Zona directa primària de digicore-09.test
+$TTL    86400
+@       IN      SOA     ns1.digicore-09.test. admin.digicore-09.test. (
+                        2026120501     ; Serial (AAAAMMDDNN)
+                        3600           ; Refresh
+                        900            ; Retry
+                        604800         ; Expire
+                        86400 )        ; Negative cache TTL
+
+@           IN  NS      ns1.digicore-09.test.
+@           IN  MX  10  correu.digicore-09.test.
+
+ns1         IN  A       192.168.1.32
+dev         IN  A       192.168.1.110
+bd          IN  A       192.168.1.111
+gestio      IN  A       192.168.1.112
+correu      IN  A       192.168.1.113
+client      IN  A       192.168.1.50
+
+www         IN  CNAME   dev
+git         IN  CNAME   dev
+intranet    IN  CNAME   gestio
+mail        IN  CNAME   correu

@@ -1,0 +1,17 @@
+; Zona inversa primària de 192.168.1.0/24
+$TTL    86400
+@       IN      SOA     ns1.digicore-09.test. admin.digicore-09.test. (
+                        2026120501     ; Serial
+                        3600           ; Refresh
+                        900            ; Retry
+                        604800         ; Expire
+                        86400 )        ; Negative cache TTL
+
+@       IN      NS      ns1.digicore-09.test.
+
+32      IN      PTR     ns1.digicore-09.test.
+110     IN      PTR     dev.digicore-09.test.
+111     IN      PTR     bd.digicore-09.test.
+112     IN      PTR     gestio.digicore-09.test.
+113     IN      PTR     correu.digicore-09.test.
+50      IN      PTR     client.digicore-09.test.
