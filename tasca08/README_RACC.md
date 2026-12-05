@@ -18,23 +18,6 @@ En aquesta tasca fem de consultors junior de l'empresa EverPia i el nostre clien
 
 El tema que hem triat són les distraccions amb el mòbil quan anem pel carrer, en bici, en patinet o amb cotxe. El lema de tot el treball és #AixecaElCap.
 
-## Carpetes
-
-```text
-tasca08/
-├── README.md
-├── anunci-grafic/
-│   ├── cartell-aixeca-el-cap.pdf
-│   └── cartell-aixeca-el-cap.png
-├── video/
-│   └── guio-storyboard.pdf
-└── projecte/
-    ├── projecte-zona-cap-amunt.pdf
-    └── pitch.pdf
-```
-
-Les autoritzacions d'imatge no les pujo al GitHub perquè tenen dades personals.
-
 ## 1. Anunci gràfic
 
 L'he fet amb Canva. És un cartell A4 de color groc amb el títol «AIXECA EL CAP!!». Hi surt un mòbil amb una notificació que diu «Hi ha un cotxe a 5 metres!!», i a sota posa «Aquesta notificació no t'arribarà mai», perquè a la vida real el mòbil no t'avisa. També hi he posat dues dades: amb el mòbil al volant tens 23 vegades més risc d'accident (DGT) i el 22% dels accidents mortals a Catalunya tenen a veure amb el mòbil (SCT).
@@ -63,10 +46,10 @@ Fitxers: cartell-aixeca-el-cap.pdf i cartell-aixeca-el-cap.png.
 
 | Rol | Qui |
 | --- | --- |
-| Coordinador | Biel Estruch Jimenez |
-| Guió i direcció | [Nom] |
-| Càmera i so | [Nom] |
-| Edició i disseny | [Nom] |
+| Coordinador | Biel Estruch |
+| Guió i direcció | Biel Estruch |
+| Càmera i so | Jean |
+| Edició i disseny | Jean |
 
 ## Fonts
 
@@ -78,4 +61,4 @@ Fitxers: cartell-aixeca-el-cap.pdf i cartell-aixeca-el-cap.png.
 
 ## Ús d'IA
 
-He fet servir Claude per buscar dades, tenir idees pel cartell i el guió, ordenar el projecte i preparar aquest README. La gravació, l'edició i les decisions finals les hem fet nosaltres.
+He fet servir Claude per buscar dades, tenir idees pel cartell i el guió, l'edició i les decisions finals les hem fet nosaltres.

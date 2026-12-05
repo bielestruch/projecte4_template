@@ -32,14 +32,14 @@ El lema que farem servir a tots els treballs és #AixecaElCap.
 
 ## 2. Com ens organitzem
 
-Som un grup de 4, que és el màxim que deixa el concurs. Cadascú té un rol, però a l'hora de gravar i fer el projecte ens ajudem entre tots. Apuntem les tasques en un Trello amb tres columnes: Per fer, Fent i Fet.
+Som un grup de 2, que és el màxim que deixa el concurs. Cadascú té un rol, però a l'hora de gravar i fer el projecte ens ajudem entre tots. Apuntem les tasques en un Trello amb tres columnes: Per fer, Fent i Fet.
 
 | Rol | Qui | Què fa |
 | --- | --- | --- |
-| Coordinador | Biel Estruch | Porta el Trello i el calendari, fa el README del GitHub, entrega al Moodle i presenta el pitch. |
-| Guió i direcció | [Nom] | Escriu el guió, prepara el storyboard i explica com farem les escenes el dia de gravar. |
-| Càmera i so | [Nom] | Grava amb el mòbil, porta el trípode i busca un lloc per gravar. |
-| Edició i disseny | [Nom] | Munta el vídeo amb CapCut, posa subtítols i música i prepara els dissenys del projecte. |
+| Coordinador | Biel Estruch | Porta el Trello i el calendari, fa el README del GitHub. 
+| Guió i direcció | Biel Estruch | Escriu el guió, prepara el storyboard i explica com farem les escenes el dia de gravar. |
+| Càmera i so | Jean | Grava amb el mòbil, porta el trípode i busca un lloc per gravar. |
+| Edició i disseny | Jean | Munta el vídeo amb CapCut, posa subtítols i música i prepara els dissenys del projecte. |
 
 Les decisions les prenem entre tots i, si no ens posem d'acord, votem. Si algú no pot acabar la seva part a temps, ho avisa al grup abans de la següent sessió.
 
