@@ -2,24 +2,11 @@
 
 ## Guia individual: Cockpit
 
-**Autor:** Biel Estruch Jimenez
-**Mòdul:** 0227 Serveis en Xarxa · 2n CFGM SMX
-**Data:** 03/12/2026
-**Eina que m'ha tocat:** Cockpit (port 9090)
+Autor: Biel Estruch Jimenez
+
+Eina que m'ha tocat: Cockpit (port 9090)
 
 ---
-
-## 1. Què he fet servir
-
-| Què | Valor |
-| --- | --- |
-| Servidor | Ubuntu Server 26.04.1 LTS (màquina *Projecte 4*) |
-| Programa | VirtualBox |
-| RAM i disc | 2 GB de RAM i 25 GB de disc |
-| Adaptador 1 | NAT (`enp0s3`, 10.0.2.15), per tenir Internet |
-| Adaptador 2 | Host-only (`enp0s8`, **192.168.56.102**), per entrar des del meu PC |
-| Navegador | Chrome del PC (Windows) |
-| Adreça de Cockpit | `https://192.168.56.102:9090` |
 
 Així tinc la xarxa de la màquina a VirtualBox:
 
@@ -27,7 +14,7 @@ Així tinc la xarxa de la màquina a VirtualBox:
 
 ![Adaptador 2 en host-only](img/02-xarxa-adaptador2-hostonly.jpg)
 
----
+
 
 ## 2. Comandes de la instal·lació
 
@@ -44,7 +31,7 @@ netplan get ethernets.enp0s8
 ip -br a
 ```
 
-Amb `ip -br a` es veu que ja té la IP **192.168.56.102**:
+Amb `ip -br a` es veu que ja té la IP 192.168.56.102:
 
 ![Netplan i IPs](img/03-netplan-ip-hostonly.jpg)
 
@@ -69,7 +56,7 @@ systemctl status cockpit.socket --no-pager
 ss -tln
 ```
 
-Surt `active (listening)` i amb `ss -tln` es veu que està escoltant pel port **9090**:
+Surt `active (listening)` i amb `ss -tln` es veu que està escoltant pel port 9090:
 
 ![cockpit.socket actiu](img/05-cockpit-socket-actiu.jpg)
 
@@ -85,60 +72,55 @@ El UFW el tenia desactivat, però he afegit la regla igualment per si algun dia 
 
 ![Regla del port 9090](img/06-ufw-port-9090.jpg)
 
----
+
 
 ## 3. Primer accés des del PC
 
 1. Obro Chrome i poso `https://192.168.56.102:9090`.
-2. Surt un avís de "La connexió no és privada" perquè Cockpit fa servir un certificat autosignat. Faig **Configuració avançada → Accedeix a 192.168.56.102**.
+2. Surt un avís de "La connexió no és privada" perquè Cockpit fa servir un certificat autosignat. Faig Configuració avançada → Accedeix a 192.168.56.102.
 3. Entro amb el meu usuari del servidor (`usuari`).
 
 ![Login de Cockpit](img/07-login-cockpit.jpg)
 
-Quan entres, et surt la pàgina principal amb l'estat del servidor. Però de primeres estàs en **accés limitat**, que vol dir que només pots mirar, no canviar res:
+Quan entres, et surt la pàgina principal amb l'estat del servidor. Però de primeres estàs en accés limitat, que vol dir que només pots mirar, no canviar res:
 
 ![Pàgina principal amb accés limitat](img/08-cockpit-visio-general.jpg)
 
-4. Per poder fer canvis, cal clicar **Turn on administrative access** i tornar a posar la contrasenya (és com fer un `sudo`):
+4. Per poder fer canvis, cal clicar Turn on administrative access i tornar a posar la contrasenya (és com fer un `sudo`):
 
 ![Activar accés administratiu](img/09-acces-administratiu.jpg)
 
-Ara a **Accounts** ja surten els botons per crear grups i usuaris:
+Ara a Accounts ja surten els botons per crear grups i usuaris:
 
 ![Accounts amb accés administratiu](img/10-comptes.jpg)
 
----
+
 
 ## 4. Problemes que he tingut
 
-| Problema | Per què passava | Com ho he solucionat |
-| --- | --- | --- |
-| No podia entrar al servidor des del PC | La màquina només tenia l'adaptador NAT | He apagat la màquina i he afegit l'**Adaptador 2** en host-only |
-| La targeta `enp0s8` no tenia IP | En instal·lar Ubuntu només es va configurar `enp0s3` | `netplan set ethernets.enp0s8.dhcp4=true` i `netplan apply` |
-| Chrome deia "La connexió no és privada" | El certificat de Cockpit és autosignat | Acceptar l'avís (en una empresa caldria un certificat de veritat) |
-| En instal·lar Cockpit també s'ha instal·lat NetworkManager | El porta el paquet `cockpit-networkmanager` | No ha donat problemes amb Netplan. Es podria evitar amb `--no-install-recommends` |
-| Accounts i Services es quedaven carregant tota l'estona | Tenia Cockpit obert en dues pestanyes i l'accés administratiu es va quedar a mitges | He tancat la sessió (**Session → Log out**), he deixat només una pestanya i he tornat a entrar |
+- No podia entrar al servidor perquè només tenia NAT. He afegit un segon adaptador.
+- La targeta enp0s8 no tenia IP. L'he configurat amb Netplan.
+- Chrome deia que la connexió no era privada. He acceptat l'avís i he continuat.
+- Accounts i Services no carregaven. He tancat la sessió i he tornat a entrar.
 
----
+
 
 ## 5. Com funciona Cockpit
 
-Cockpit és una web per gestionar el servidor Linux des del navegador, sense haver d'anar sempre a la terminal. El que fas a Cockpit canvia el sistema de veritat, igual que si ho fessis amb comandes, perquè treballa directament amb systemd, els logs i els usuaris del sistema.
+Cockpit és una eina que permet controlar un servidor Linux des del navegador, sense haver d'utilitzar sempre la terminal. Des d'allà pots veure com està el servidor i fer diferents canvis.
 
-A més, el servei només s'engega quan algú s'hi connecta (per això s'activa `cockpit.socket` i no el servei directament), així que no gasta recursos si no l'estàs fent servir.
+També permet gestionar coses del sistema, com els usuaris, els discos, la xarxa i els serveis.
 
-| Apartat | Per a què serveix |
-| --- | --- |
-| Overview | Veure l'estat del servidor, la CPU i la memòria, i reiniciar o apagar |
-| Logs | Mirar els logs del sistema |
-| Storage | Veure els discos i les particions |
-| Networking | Veure les targetes de xarxa i el trànsit |
-| Accounts | Crear, modificar i esborrar usuaris i grups, i canviar contrasenyes |
-| Services | Engegar, parar, activar o desactivar serveis |
-| Software updates | Actualitzar els paquets |
-| Terminal | Una terminal del servidor dins del navegador |
+- Overview: Serveix per veure l'estat del servidor, la CPU i la memòria.
+- Logs: Serveix per veure els errors i registres del sistema.
+- Storage: Serveix per veure els discos i les particions.
+- Networking: Serveix per veure i configurar la xarxa.
+- Accounts: Serveix per crear i gestionar usuaris.
+- Services: Serveix per iniciar i aturar serveis.
+- Software updates: Serveix per actualitzar el sistema.
+- Terminal: Serveix per utilitzar la terminal des del navegador.
 
----
+
 
 ## 6. Proves
 
@@ -146,9 +128,9 @@ He provat dues coses de l'apartat **Accounts**: crear un grup, i crear un usuari
 
 ### Prova 1: crear el grup `smx`
 
-1. A **Accounts** cliquo **Create new group**.
+1. A Accounts cliquo Create new group.
 2. Poso de nom `smx`. L'ID 1002 ja el posa Cockpit sol.
-3. Cliquo **Create**.
+3. Cliquo Create.
 
 ![Crear el grup smx](img/11-crear-grup-smx.jpg)
 
@@ -158,21 +140,20 @@ El grup surt a la llista, amb l'ID 1002 i de moment sense ningú:
 
 ### Prova 2: crear l'usuari `alumne1` i ficar-lo al grup
 
-1. A **Accounts** cliquo **Create new account**.
+1. A Accounts cliquo Create new account.
 2. Omplo les dades:
 
-| Camp | Què he posat |
-| --- | --- |
-| Full name | Alumne SMX |
-| User name | alumne1 |
-| Home directory | /home/alumne1 (surt sol) |
-| Shell | /bin/bash |
-| User ID | 1001 |
+Dades de l'usuari que he creat:
+- Full name: Alumne SMX
+- User name: alumne1
+- Home directory: /home/alumne1
+- Shell: /bin/bash
+- User ID: 1001
 
 ![Dades de l'usuari alumne1](img/13-crear-usuari-alumne1.jpg)
 
-3. A **Authentication** deixo **Use password**, poso la contrasenya dos cops i marco **Require password change on first login**, perquè l'usuari l'hagi de canviar el primer cop que entri.
-4. Cliquo **Create**.
+3. A Authentication deixo Use password, poso la contrasenya dos cops i marco Require password change on first login, perquè l'usuari l'hagi de canviar el primer cop que entri.
+4. Cliquo Create.
 
 ![Contrasenya de l'usuari](img/14-usuari-autenticacio.jpg)
 
@@ -196,4 +177,4 @@ Es veu que `alumne1` té l'UID 1001, que està al grup `smx` (1002) i que té la
 
 O sigui, fer-ho amb Cockpit és el mateix que fer `groupadd`, `useradd` i `usermod -aG` per terminal, però amb clics.
 
----
+
