@@ -2,16 +2,9 @@
 
 **Alumne:** Biel Estruch Jimenez 
 
-**Company/a de transferència:**  Jean Colombo
+**Company:**  Jean Colombo
 
-## Configuració aplicada
 
-Fitxers finals a la carpeta [config](config/):
-
-- **named.conf.options**: recursivitat només per a la xarxa local, reenviadors `8.8.8.8` i `1.1.1.1`, i transferències denegades per defecte.
-- **named.conf.local**: zona directa `digicore-09.test` i zona inversa `0.168.192.in-addr.arpa`, les dues primàries (`master`).
-- **db.digicore-09.test**: registres SOA, NS, MX (`correu`), A (`ns1`, `dev`, `bd`, `gestio`, `correu`, `client`) i CNAME (`www`, `git`, `intranet`, `mail`).
-- **db.192.168.0**: registres PTR de les mateixes màquines.
 
 ## Captures
 
@@ -103,15 +96,6 @@ Després he mirat amb `resolvectl status` que el DNS fos el 192.168.0.22.
 
 Per provar-ho he fet `dig dev.digicore-09.test`. A la línia `SERVER` surt 192.168.0.22, o sigui que respon el meu servidor.
 
-## Problemes i conclusions
-
-He tingut tres problemes durant la pràctica:
-
-- En canviar el nom a /etc/hosts amb `sed`, em sortia `Not a directory`. Havia posat una barra al final de la ruta (`/etc/hosts/`). La vaig treure i ja va funcionar.
-- En canviar d'ordinador, les màquines no arrencaven perquè l'adaptador pont apuntava a la targeta de l'altre PC. El vaig canviar a la d'aquest ordinador. Com que la xarxa era diferent (192.168.0.0/24), vaig haver de canviar les IP a les zones, a l'ACL i a la zona inversa, i pujar el serial. Després, `named-checkzone` donava OK i els `dig` funcionaven.
-- Alguns `dig` donaven NXDOMAIN perquè havia escrit malament els noms (`txec` i `wwww`). Quan els vaig escriure bé, va sortir NOERROR.
-
-He après a fer zones directes i inverses, per a què serveix cada registre i que s'ha de pujar el serial a cada canvi. Encara em queda pendent arreglar el netplan, que no s'aplica perquè la MAC ha canviat (ara la IP me la dona el DHCP), i posar la IP real del client a la zona.
 
 ## Fonts
 
