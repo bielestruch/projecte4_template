@@ -17,7 +17,7 @@ Company:  Jean Colombo
 
 #### Comprova el nom, les interfícies i la ruta per defecte:
 
-![alt text](image-1.png)
+![alt text](/tasca09/captures/image-1.png)
 
 ## 1.2 Configurar una IP estàtica
 
@@ -37,12 +37,52 @@ Company:  Jean Colombo
 
 ![alt text](/tasca09/captures/image-6.png)
 
+![alt text](/tasca09/captures/image-7.png)
+
+![alt text](/tasca09/captures/image-9.png)
+
+No hem funciona per el ruter
+
 # Bloc 2. Instal·lar i protegir BIND9
 
 ## 2.1 Instal·lació
 
 #### Instal·la el servei i les eines de diagnosi:
 
-![alt text](/tasca09/captures/image-7.png)
+![alt text](/tasca09/captures/image-9.png)
 
-No hem funciona
+![alt text](/tasca09/captures/image-11.png)
+
+## 2.2 Limitar les consultes i establir el reenviador absolut
+
+#### Edita /etc/bind/named.conf.options. En aquest exemple, C és el tercer octet de la xarxa i X és el darrer octet de la IP del servidor. Substitueix-los abans de desar el fitxer:
+
+![alt text](/tasca09/captures/image-12.png)
+
+#### Comprova la sintaxi, reinicia el servei i consulta un domini extern:
+
+![alt text](/tasca09/captures/image-13.png)
+
+![alt text](/tasca09/captures/image-14.png)
+
+# Bloc 3. Crear les zones directa i inversa
+
+## 3.1 Declarar les zones
+ 
+#### Crea el directori dels fitxers de zona:
+
+![alt text](/tasca09/captures/image-15.png)
+
+#### Edita /etc/bind/named.conf.local i declara la zona pròpia i la zona inversa del segment /24. Substitueix XX pel codi de la zona, C pel tercer octet de la xarxa i IP_SECUNDARI_AUTORITZAT per la IP real del secundari del company:
+
+![alt text](/tasca09/captures/image-16.png)
+
+#### Alternativa: fitxers directament a /etc/bind/
+
+![alt text](/tasca09/captures/image-18.png)
+
+![alt text](/tasca09/captures/image-17.png)
+
+## 3.2 Crear el fitxer de zona directa
+ 
+ ![alt text](/tasca09/captures/image-19.png)
