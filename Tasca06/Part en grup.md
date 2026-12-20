@@ -26,7 +26,7 @@ Ara posem en comú què ens ha passat amb cada un per poder dir quin és millor 
 - S'instal·la directament amb `apt install cockpit` perquè ja està als repositoris d'Ubuntu.
 - És el que hem instal·lat més ràpid.
 - Problemes que vam tenir: la targeta host-only sense IP, el `dpkg` bloquejat per les actualitzacions automàtiques i l'avís del certificat.
-- Per fer canvis has d'activar l'**accés administratiu** amb la contrasenya de `sudo`.
+- Per fer canvis has d'activar l'accés administratiu amb la contrasenya de `sudo`.
 - Proves que vam fer: crear un grup, crear un usuari, ficar-lo al grup i canviar-li la contrasenya. Tot es fa amb pocs clics.
 
 ### Webmin
@@ -34,7 +34,7 @@ Ara posem en comú què ens ha passat amb cada un per poder dir quin és millor 
 - No està als repositoris d'Ubuntu. Primer cal executar l'script oficial per afegir el seu repositori i després instal·lar-lo amb `apt`.
 - Porta Perl i molts mòduls, i fa servir el seu propi servidor web (`miniserv.pl`).
 - Problemes que vam tenir: el `dpkg` ocupat per `unattended-upgrades` i l'avís del certificat.
-- Proves que vam fer: crear el grup `suport`, crear l'usuari `tecnic.webmin` i canviar-li la contrasenya des de **Change Passwords**.
+- Proves que vam fer: crear el grup `suport`, crear l'usuari `tecnic.webmin` i canviar-li la contrasenya des de Change Passwords.
 - Té moltíssimes opcions, però al principi costa trobar les coses.
 
 ### Ajenti
@@ -42,7 +42,7 @@ Ara posem en comú què ens ha passat amb cada un per poder dir quin és millor 
 - Tampoc està als repositoris. Es fa servir l'script `install-venv.sh`, que instal·la Python, compiladors i moltes llibreries.
 - A Ubuntu 26.04 l'script fallava perquè demana el paquet `ntpdate`, que ja no existeix. Vam haver de canviar-lo per `ntpsec-ntpdate` amb `sed`.
 - També es tancava la sessió sola quan les actualitzacions reiniciaven el servei.
-- **No té cap apartat per crear usuaris ni grups.** Ho vam haver de fer igualment amb comandes (`groupadd`, `useradd`, `chpasswd`) des de la seva terminal web.
+- No té cap apartat per crear usuaris ni grups. Ho vam haver de fer igualment amb comandes (`groupadd`, `useradd`, `chpasswd`) des de la seva terminal web.
 - La pantalla és neta i maca, però té poques eines.
 
 ---
@@ -92,4 +92,4 @@ Per què:
 
 ## 5. Ús d'IA
 
-Hem fet aquesta part amb ajuda de Claude (IA). Li hem passat les nostres guies i ens ha ajudat a ordenar la comparativa i a redactar el text.
+He utilitzat claude per trobar alguna informacio
